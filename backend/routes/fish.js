@@ -1,10 +1,4 @@
-/**
- * Nebula Match — Fish Game API Routes
- * 
- * Endpoints:
- * - GET /api/fish/challenge : Fetch a new fish counting puzzle
- * - POST /api/fish/verify   : Validate user solution & award bonus time
- */
+
 
 const express = require('express');
 const router = express.Router();

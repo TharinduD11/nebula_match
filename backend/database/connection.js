@@ -1,11 +1,3 @@
-/**
- * Nebula Match — MongoDB Connection Manager
- * 
- * Demonstrates:
- * - High cohesion: encapsulates all database connection lifecycle logic.
- * - Low coupling: exports a clean interface (connectDB, getConnectionStatus).
- * - Event-driven programming: hooks into Mongoose connection events.
- */
 
 const mongoose = require('mongoose');
 

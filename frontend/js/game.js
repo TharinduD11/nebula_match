@@ -1,17 +1,3 @@
-/**
- * Nebula Match — Stage 8 & 9: Core Memory Matrix & Star Protocol Engine
- * 
- * Responsibilities:
- * - Dynamic card matrix generation ($4\times3$, $4\times4$, $5\times4$)
- * - 3D CSS perspective card flip mechanics & match validation
- * - Chronometer countdown with low-time warning & progress bar
- * - Streak combo multipliers & score tracking
- * - Fish Game API Star Challenge simulation (+15s bonus time)
- * - Synthesized Web Audio API sound effects (zero external asset dependencies)
- * - Game pause/resume and victory/defeat state handling
- * - Result packaging & transition to results.html
- */
-
 document.addEventListener('DOMContentLoaded', () => {
   // --- 0. Strict Auth Guard ---
   const userJson = localStorage.getItem('nebula_user');

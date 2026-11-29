@@ -1,7 +1,4 @@
-/**
- * Nebula Match — Marc Conrad Fish Game API client.
- * Fetches the official puzzle image and its fish-count solution.
- */
+
 
 const FISH_API_URL = 'https://marcconrad.com/uob/fish/api.php?out=json';
 

@@ -56,6 +56,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function updateProfileStats(records) {
+    const gamesPlayed = document.getElementById('profileGamesPlayed');
+    const wins = document.getElementById('profileWins');
+    const bestScore = document.getElementById('profileBestScore');
+    if (!gamesPlayed && !wins && !bestScore) return;
+
+    if (gamesPlayed) gamesPlayed.textContent = records.length.toLocaleString();
+    if (wins) {
+      const totalPairs = { easy: 4, medium: 8, hard: 10 };
+      wins.textContent = records.filter((record) => record.outcome
+        ? record.outcome === 'win' || record.outcome === 'victory'
+        : Number(record.pairsMatched) >= (totalPairs[record.difficulty] || Infinity)
+      ).length.toLocaleString();
+    }
+    if (bestScore) {
+      bestScore.textContent = Math.max(0, ...records.map((record) => Number(record.score) || 0)).toLocaleString();
+    }
+  }
+
   async function fetchLeaderboardRecords() {
     const username = getCurrentUsername();
     if (!username) return [];
@@ -91,6 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
     leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 24px; color: #94a3b8;">Loading your scores...</td></tr>`;
 
     const filtered = await fetchLeaderboardRecords();
+
+    if (currentFilter === 'all') updateProfileStats(filtered);
 
     // Sort by score descending
     filtered.sort((a, b) => b.score - a.score);
@@ -128,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hard: 'Hard'
       }[entry.difficulty] || entry.difficultyName || entry.difficulty;
 
-      const totalPairsByDifficulty = { easy: 6, medium: 8, hard: 10 };
+      const totalPairsByDifficulty = { easy: 4, medium: 8, hard: 10 };
       const totalPairs = totalPairsByDifficulty[entry.difficulty] || 0;
       const didWin = entry.outcome
         ? entry.outcome === 'win' || entry.outcome === 'victory'
@@ -153,6 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="score-display">${Number(entry.score).toLocaleString()}</span>
         </td>
       `;
+
+      window.setDiceBearAvatar(row.querySelector('.user-badge-avatar'), entry.callsign);
 
       leaderboardBody.appendChild(row);
     });

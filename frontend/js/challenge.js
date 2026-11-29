@@ -1,7 +1,4 @@
-/**
- * Nebula Match — The Fish Game API Terminal Logic
- * Reference: https://marcconrad.com/uob/fish/doc.php
- */
+
 
 document.addEventListener('DOMContentLoaded', () => {
   // Strict Auth Guard

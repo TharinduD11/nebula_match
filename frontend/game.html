@@ -48,13 +48,12 @@
         </button>
 
 
-        <!-- Active Explorer Badge & Sign Out -->
+        <!-- Active Explorer Badge & Profile Link -->
         <div class="header-auth-group" id="headerAuthGroup">
-          <div class="user-badge" id="hudUserBadge">
+          <a href="profile.html" class="user-badge" id="hudUserBadge" title="Open your profile" aria-label="Open player profile">
             <span class="user-badge-avatar" id="hudUserAvatar">E</span>
             <span id="hudUsername">Explorer</span>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="gameSignOutBtn" title="Sign out of your account">Sign Out</button>
+          </a>
         </div>
       </div>
     </header>
@@ -262,6 +261,7 @@
   </div>
 
   <!-- Game Logic Script -->
+  <script src="js/avatar.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

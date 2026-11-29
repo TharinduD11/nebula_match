@@ -1,11 +1,3 @@
-/**
- * Nebula Match — User / Explorer Mongoose Model
- * 
- * Demonstrates:
- * - Virtual Identity: represents the authenticated player identity.
- * - Schema validation: ensures data integrity for usernames and emails.
- * - Password hashing with secure cryptographic salt.
- */
 
 const mongoose = require('mongoose');
 const crypto = require('crypto');

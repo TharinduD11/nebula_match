@@ -282,8 +282,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Persist active session to client storage
       localStorage.setItem('nebula_user', JSON.stringify(explorerSession));
 
-      // Always send signed-in players to the Home page first.
-      const redirectTarget = 'index.html';
+      const requestedRedirect = new URLSearchParams(window.location.search).get('redirect');
+      const allowedRedirects = new Set(['index.html', 'profile.html', 'difficulty.html']);
+      const redirectTarget = allowedRedirects.has(requestedRedirect) ? requestedRedirect : 'index.html';
 
       // Provide smooth visual feedback before navigating
       setTimeout(() => {

@@ -1,8 +1,3 @@
-/**
- * Nebula Match — Score / Leaderboard Mongoose Model
- * 
- * Represents persistent gameplay performance records in MongoDB.
- */
 
 const mongoose = require('mongoose');
 

@@ -6,7 +6,7 @@
  * - Strict authentication check:
  *   - Only authenticated users can access the game arena.
  *   - Clicking 'Play Game' redirects unauthenticated users to login.html.
- *   - Clicking 'Sign Out' clears the session and immediately redirects to login.html.
+ *   - Signed-in players can open their profile from the shared header.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -56,24 +56,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (currentUser) {
         const initial = currentUser.username.charAt(0).toUpperCase();
         headerAuthGroup.innerHTML = `
-          <div class="user-badge" title="Signed in as: ${currentUser.username}">
+          <a href="profile.html" class="user-badge home-profile-link" title="Open your profile" aria-label="Open profile for ${currentUser.username}">
             <span class="user-badge-avatar" aria-hidden="true">${initial}</span>
             <span>${currentUser.username}</span>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="signOutBtn" title="Sign out of your account">
-            Sign Out
-          </button>
+          </a>
         `;
 
-        const signOutBtn = document.getElementById('signOutBtn');
-        if (signOutBtn) {
-          signOutBtn.addEventListener('click', () => {
-            // Clear player session from storage
-            localStorage.removeItem('nebula_user');
-            // Immediately navigate from home page to sign in page
-            window.location.href = 'login.html';
-          });
-        }
+        window.setDiceBearAvatar(
+          headerAuthGroup.querySelector('.user-badge-avatar'),
+          currentUser.username
+        );
+
       } else {
         headerAuthGroup.innerHTML = `
           <a href="login.html" class="btn btn-secondary btn-sm" id="authBtn">Sign In</a>

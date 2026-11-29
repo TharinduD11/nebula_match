@@ -213,13 +213,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (submissionFeedback) {
         submissionFeedback.innerHTML = `
           <div style="color: #34d399; font-weight: 600; margin-top: 10px;">
-            ✓ Score saved to database! Opening leaderboard...
+          ✓ Score saved! Opening your profile...
           </div>
         `;
       }
 
       setTimeout(() => {
-        window.location.href = 'leaderboard.html';
+        window.location.href = 'profile.html';
       }, 600);
     });
   }
