@@ -56,6 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const TOTAL_PAIRS_BY_DIFFICULTY = { easy: 5, medium: 8, hard: 10 };
+
   function updateProfileStats(records) {
     const gamesPlayed = document.getElementById('profileGamesPlayed');
     const wins = document.getElementById('profileWins');
@@ -64,10 +66,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (gamesPlayed) gamesPlayed.textContent = records.length.toLocaleString();
     if (wins) {
-      const totalPairs = { easy: 4, medium: 8, hard: 10 };
       wins.textContent = records.filter((record) => record.outcome
         ? record.outcome === 'win' || record.outcome === 'victory'
-        : Number(record.pairsMatched) >= (totalPairs[record.difficulty] || Infinity)
+        : Number(record.pairsMatched) >= (TOTAL_PAIRS_BY_DIFFICULTY[record.difficulty] || Infinity)
       ).length.toLocaleString();
     }
     if (bestScore) {
@@ -149,8 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hard: 'Hard'
       }[entry.difficulty] || entry.difficultyName || entry.difficulty;
 
-      const totalPairsByDifficulty = { easy: 4, medium: 8, hard: 10 };
-      const totalPairs = totalPairsByDifficulty[entry.difficulty] || 0;
+      const totalPairs = TOTAL_PAIRS_BY_DIFFICULTY[entry.difficulty] || 0;
       const didWin = entry.outcome
         ? entry.outcome === 'win' || entry.outcome === 'victory'
         : totalPairs > 0 && Number(entry.pairsMatched) >= totalPairs;

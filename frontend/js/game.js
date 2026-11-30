@@ -135,8 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
     easy: {
       key: 'easy',
       name: 'Easy',
-      cols: 4,
-      totalPairs: 6,
+      cols: 5,
+      totalPairs: 5,
       timeLimit: 60,
       multiplier: 1.0
     },
@@ -300,7 +300,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const user = JSON.parse(userJson);
       if (user && user.username) {
         if (hudUsername) hudUsername.textContent = user.username;
-        if (hudUserAvatar) hudUserAvatar.textContent = user.username.charAt(0).toUpperCase();
+        if (hudUserAvatar) {
+          hudUserAvatar.textContent = user.username.charAt(0).toUpperCase();
+          if (typeof window.setDiceBearAvatar === 'function') {
+            window.setDiceBearAvatar(hudUserAvatar, user.username);
+          }
+        }
       }
     }
   } catch (e) {
@@ -336,6 +341,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBoard() {
     if (!memoryGrid) return;
     memoryGrid.innerHTML = '';
+    memoryGrid.dataset.difficulty = config.key;
+    const boardContainer = memoryGrid.closest('.board-container');
+    if (boardContainer) boardContainer.dataset.difficulty = config.key;
     
     // Set grid columns
     memoryGrid.style.gridTemplateColumns = `repeat(${config.cols}, minmax(0, 1fr))`;

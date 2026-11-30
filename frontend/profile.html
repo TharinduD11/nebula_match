@@ -18,9 +18,55 @@
     <header class="site-header">
       <a href="index.html" class="brand-badge" aria-label="Nebula Match Home">
         <div class="brand-icon-wrapper">
-          <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="6"></circle>
-            <path d="M2.5 14.5c3.5 3.5 12.5 2 17-2.5s3-9.5-0.5-9.5c-3.5 0-9 4-13 8.5"></path>
+          <svg class="brand-icon brand-icon--andromeda" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <radialGradient id="andromedaDisc" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.92"></stop>
+                <stop offset="48%" stop-color="#1d4ed8" stop-opacity="0.65"></stop>
+                <stop offset="78%" stop-color="#38bdf8" stop-opacity="0.22"></stop>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"></stop>
+              </radialGradient>
+              <radialGradient id="andromedaCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff"></stop>
+                <stop offset="38%" stop-color="#fef08a"></stop>
+                <stop offset="72%" stop-color="#60a5fa" stop-opacity="0.8"></stop>
+                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="andromedaArmA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe"></stop>
+                <stop offset="45%" stop-color="#38bdf8"></stop>
+                <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.2"></stop>
+              </linearGradient>
+              <linearGradient id="andromedaArmB" x1="100%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#e0f2fe"></stop>
+                <stop offset="45%" stop-color="#60a5fa"></stop>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2"></stop>
+              </linearGradient>
+            </defs>
+
+            <g transform="rotate(-32 16 16)">
+              <ellipse cx="16" cy="16" rx="15" ry="6.8" fill="url(#andromedaDisc)"></ellipse>
+              <path d="M16 16 C19 11.4 25.2 11.2 28.5 14.6 C30 16.2 28.2 19.6 22 20.6"
+                    fill="none" stroke="url(#andromedaArmA)" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="M16 16 C13 20.6 6.8 20.8 3.5 17.4 C2 15.8 3.8 12.4 10 11.4"
+                    fill="none" stroke="url(#andromedaArmB)" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="M16 16 C18.2 13.4 22.8 13.2 25.4 15.1"
+                    fill="none" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" opacity="0.9"></path>
+              <path d="M16 16 C13.8 18.6 9.2 18.8 6.6 16.9"
+                    fill="none" stroke="#bae6fd" stroke-width="1.1" stroke-linecap="round" opacity="0.9"></path>
+              <path d="M9.8 12.4 C14.6 10.1 21.4 10.5 25.4 13"
+                    fill="none" stroke="#6366f1" stroke-width="0.9" stroke-linecap="round" opacity="0.55"></path>
+              <path d="M22.2 19.6 C17.4 21.9 10.6 21.5 6.6 19"
+                    fill="none" stroke="#6366f1" stroke-width="0.9" stroke-linecap="round" opacity="0.55"></path>
+              <ellipse cx="16" cy="16" rx="5.2" ry="3.2" fill="url(#andromedaCore)"></ellipse>
+              <ellipse cx="16" cy="16" rx="2.1" ry="1.35" fill="#fffdf0"></ellipse>
+            </g>
+
+            <path d="M7.2 5.2 L7.7 6.8 L9.3 7.3 L7.7 7.8 L7.2 9.4 L6.7 7.8 L5.1 7.3 L6.7 6.8 Z"
+                  fill="#3478b6" opacity="0.9"></path>
+            <circle cx="24.8" cy="24.2" r="1.15" fill="#6366f1" opacity="0.75"></circle>
+            <circle cx="22.8" cy="6.6" r="0.85" fill="#38bdf8" opacity="0.85"></circle>
+            <circle cx="10.4" cy="24.8" r="0.75" fill="#3478b6" opacity="0.7"></circle>
           </svg>
         </div>
         <span>Nebula Match</span>
