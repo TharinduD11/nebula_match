@@ -43,6 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const apiBase = (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '4000'))
         ? 'http://localhost:4000'
         : '';
+      // [Interoperability] Calls the backend REST endpoint (/api/fish/challenge) which
+      // bridges to the third-party Marc Conrad Fish Game JSON API.
       const res = await fetch(`${apiBase}/api/fish/challenge`);
       const puzzle = await res.json();
       const solution = Number(puzzle.solution);
@@ -52,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       activeFishSolution = solution;
 
+      // [Event-Driven Programming] Uses image load/error events to synchronize UI readiness.
       fishImg.onload = () => {
         fishLoading.style.display = 'none';
         fishImg.style.display = 'block';

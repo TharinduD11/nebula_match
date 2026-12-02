@@ -1,3 +1,13 @@
+/**
+ * [Software Architecture: High Cohesion & Low Coupling]
+ * Shared, decoupled avatar helper used across multiple pages (Home, Game, Profile).
+ *
+ * [Interoperability]
+ * Integrates with the external DiceBear Pixel-Art SVG API over HTTPS.
+ *
+ * [Virtual Identity]
+ * Generates a consistent visual avatar deterministically seeded by the player's username.
+ */
 window.setDiceBearAvatar = function (avatarElement, username) {
   if (!avatarElement || !username) return;
 

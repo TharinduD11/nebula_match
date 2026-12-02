@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : '';
         const response = await fetch(`${apiBase}/api/auth/login`, {
           method: 'POST',
+          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ identifier: trimmedId, password: passwordValue })
         });
@@ -281,6 +282,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Persist active session to client storage
       localStorage.setItem('nebula_user', JSON.stringify(explorerSession));
+      localStorage.setItem('nebula_music_enabled', 'true');
+      localStorage.removeItem('nebula_music_pos');
 
       const requestedRedirect = new URLSearchParams(window.location.search).get('redirect');
       const allowedRedirects = new Set(['index.html', 'profile.html', 'difficulty.html']);

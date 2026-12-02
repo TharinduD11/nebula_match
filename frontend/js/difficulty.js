@@ -8,8 +8,10 @@
  * - Navigating to game.html?difficulty=<tier>
  */
 
+// [Event-Driven Programming] Initializes tier selection after the DOMContentLoaded event fires.
 document.addEventListener('DOMContentLoaded', () => {
   // --- 1. Strict Auth Guard ---
+  // [Virtual Identity] Verifies the player's authenticated session in localStorage before allowing access.
   const userJson = localStorage.getItem('nebula_user');
   let authUser = null;
   try {
@@ -58,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Setup click & keyboard selection
+  // [Event-Driven Programming] Responds to mouse clicks and keyboard Enter/Space events on tier cards.
   tierCards.forEach((card) => {
     card.addEventListener('click', () => {
       selectTier(card.dataset.tier);

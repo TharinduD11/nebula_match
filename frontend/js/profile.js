@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // [Virtual Identity] Reads and validates the player's stored virtual identity session.
   let user = null;
   try {
     user = JSON.parse(localStorage.getItem('nebula_user') || 'null');
@@ -22,7 +23,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (signOutButton) {
-    signOutButton.addEventListener('click', () => {
+    // [Event-Driven Programming] Handles sign-out button click and clears both server HttpOnly cookie
+    // ([Interoperability] via fetch POST /api/auth/logout) and client-side virtual identity.
+    signOutButton.addEventListener('click', async () => {
+      try {
+        const apiBase = (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '4000'))
+          ? 'http://localhost:4000'
+          : '';
+        await fetch(`${apiBase}/api/auth/logout`, {
+          method: 'POST',
+          credentials: 'include'
+        });
+      } catch (error) {
+        // Local session cleanup still signs the player out if the backend is offline.
+      }
       localStorage.removeItem('nebula_user');
       window.location.href = 'login.html';
     });

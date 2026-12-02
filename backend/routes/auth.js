@@ -11,6 +11,26 @@ const express = require('express');
 const router = express.Router();
 const User = require('../database/models/User');
 const mongoose = require('mongoose');
+const {
+  SESSION_DURATION_MS,
+  createSession,
+  getSession,
+  destroySession
+} = require('../services/sessionService');
+
+const SESSION_COOKIE_NAME = 'nebula_session';
+const SESSION_COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: process.env.NODE_ENV === 'production',
+  maxAge: SESSION_DURATION_MS
+};
+
+function readCookie(req, name) {
+  const cookieHeader = req.headers.cookie || '';
+  const cookie = cookieHeader.split('; ').find((item) => item.startsWith(`${name}=`));
+  return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : '';
+}
 
 // Helper to check if MongoDB connection is ready
 function isDBConnected() {
@@ -156,6 +176,11 @@ router.post('/login', async (req, res) => {
 
     console.log(`[Auth API] User logged in successfully: ${user.username}`);
 
+    // [Virtual Identity] Issues a signed HttpOnly session cookie ('nebula_session')
+    // representing the authenticated player's server-verified identity for seven days.
+    const sessionToken = createSession(user._id);
+    res.cookie(SESSION_COOKIE_NAME, sessionToken, SESSION_COOKIE_OPTIONS);
+
     return res.json({
       success: true,
       message: `Welcome back, ${user.username}!`,
@@ -175,6 +200,43 @@ router.post('/login', async (req, res) => {
       message: err.message || 'Error occurred during login.'
     });
   }
+});
+
+/**
+ * GET /api/auth/session
+ * Validate the seven-day HttpOnly authentication cookie.
+ */
+router.get('/session', async (req, res) => {
+  try {
+    const session = getSession(readCookie(req, SESSION_COOKIE_NAME));
+    if (!session) {
+      return res.status(401).json({ success: false, message: 'Session expired or not found.' });
+    }
+
+    const user = await User.findById(session.userId).select('-password');
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Account not found.' });
+    }
+
+    return res.json({ success: true, user });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Could not validate session.' });
+  }
+});
+
+/**
+ * POST /api/auth/logout
+ * Remove the active session and clear its browser cookie.
+ */
+router.post('/logout', (req, res) => {
+  const sessionToken = readCookie(req, SESSION_COOKIE_NAME);
+  destroySession(sessionToken);
+  res.clearCookie(SESSION_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
+  });
+  return res.json({ success: true });
 });
 
 /**

@@ -1,5 +1,10 @@
 
 
+/**
+ * [Software Architecture: Low Coupling & High Cohesion]
+ * Route/Controller layer for the Fish Bonus Challenge. Delegates business logic and
+ * third-party API calls to services/fishService.js instead of embedding them in routes.
+ */
 const express = require('express');
 const router = express.Router();
 const { getFishChallenge, verifyFishAnswer } = require('../services/fishService');

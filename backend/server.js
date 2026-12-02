@@ -24,7 +24,8 @@ const PORT = process.env.PORT || 4000;
 
 // --- Middlewares ---
 
-// Cross-Origin Resource Sharing
+// [Interoperability] Cross-Origin Resource Sharing (CORS) enables the browser frontend
+// to exchange JSON and HttpOnly session cookies with the Express backend across origins.
 app.use(cors({
   origin: true, // Dynamically allow any origin (e.g. localhost:5500, file://, etc.)
   credentials: true
@@ -34,7 +35,7 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Lightweight request logging middleware
+// [Event-Driven Programming] Listens to the HTTP response 'finish' event to log request latency.
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
@@ -49,6 +50,8 @@ const frontendPath = path.join(__dirname, '../frontend');
 app.use(express.static(frontendPath));
 
 // --- API Routes ---
+// [Software Architecture: Low Coupling & High Cohesion]
+// Each domain (health, fish, auth, leaderboard) is mounted as an independent Express Router module.
 app.use('/api/health', require('./routes/health'));
 app.use('/api/fish', require('./routes/fish'));
 app.use('/api/auth', require('./routes/auth'));

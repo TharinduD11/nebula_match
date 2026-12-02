@@ -1,6 +1,6 @@
 /* Nebula Match - simple, friendly visual theme */
 :root {
-  --color-bg-base: #f2f7fb;
+  --color-bg-base: #e8f6ff;
   --color-surface-card: #ffffff;
   --color-surface-card-border: #d8e3ec;
   --color-surface-card-border-top: #d8e3ec;
@@ -22,18 +22,222 @@
 }
 
 html {
-  background: #f2f7fb;
+  background: #e8f6ff;
 }
 
 body {
-  background: #f2f7fb;
+  background:
+    radial-gradient(ellipse at 8% 10%, rgba(145, 210, 250, 0.3), transparent 33%),
+    radial-gradient(ellipse at 92% 86%, rgba(176, 225, 248, 0.32), transparent 35%),
+    linear-gradient(145deg, #f8fdff 0%, #e8f6ff 52%, #eef9ff 100%);
   color: #28343d;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   line-height: 1.55;
 }
 
-.space-backdrop {
-  display: none !important;
+.space-backdrop,
+body.fish-game-page .space-backdrop {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+body.fish-game-page .page-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Outer counter-rotating solar orbit with cyan & gold orbiting stars */
+.space-backdrop::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1120px;
+  height: 1120px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  border: 1.5px dashed rgba(14, 165, 233, 0.22);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 10px, #0ea5e9 0%, rgba(14, 165, 233, 0.45) 7px, transparent 16px),
+    radial-gradient(circle at 10px 50%, #f59e0b 0%, rgba(245, 158, 11, 0.42) 6px, transparent 15px);
+  animation: orbitalSpinReverse 36s linear infinite;
+}
+
+.space-backdrop::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 660px;
+  height: 660px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(99, 102, 241, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(55px);
+  opacity: 0.9;
+  animation: nebulaDriftB 20s ease-in-out infinite alternate;
+}
+
+/* Clearly visible moving multi-layer starfield on the light-blue background */
+.starfield {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2.8px 2.8px at 10% 16%, rgba(37, 99, 235, 0.58) 100%, transparent),
+    radial-gradient(3.2px 3.2px at 26% 44%, rgba(99, 102, 241, 0.52) 100%, transparent),
+    radial-gradient(2.6px 2.6px at 42% 18%, rgba(14, 165, 233, 0.62) 100%, transparent),
+    radial-gradient(3.4px 3.4px at 64% 28%, rgba(37, 99, 235, 0.58) 100%, transparent),
+    radial-gradient(2.8px 2.8px at 80% 62%, rgba(99, 102, 241, 0.54) 100%, transparent),
+    radial-gradient(3.2px 3.2px at 18% 76%, rgba(14, 165, 233, 0.58) 100%, transparent),
+    radial-gradient(2.6px 2.6px at 48% 86%, rgba(45, 109, 168, 0.55) 100%, transparent),
+    radial-gradient(3.4px 3.4px at 72% 78%, rgba(217, 119, 6, 0.56) 100%, transparent),
+    radial-gradient(2.8px 2.8px at 92% 14%, rgba(37, 99, 235, 0.55) 100%, transparent),
+    radial-gradient(2.4px 2.4px at 56% 52%, rgba(14, 165, 233, 0.5) 100%, transparent);
+  background-size: 460px 460px;
+  opacity: 0.95;
+  animation: starsDriftSlow 28s linear infinite, starTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+.starfield::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(4px 4px at 18% 28%, rgba(14, 165, 233, 0.55) 45%, rgba(14, 165, 233, 0.14) 70%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 54% 16%, rgba(99, 102, 241, 0.48) 45%, rgba(99, 102, 241, 0.12) 70%, transparent 100%),
+    radial-gradient(4.5px 4.5px at 78% 46%, rgba(37, 99, 235, 0.55) 45%, rgba(37, 99, 235, 0.14) 70%, transparent 100%),
+    radial-gradient(4px 4px at 34% 72%, rgba(217, 119, 6, 0.52) 45%, rgba(217, 119, 6, 0.12) 70%, transparent 100%),
+    radial-gradient(3.8px 3.8px at 88% 82%, rgba(14, 165, 233, 0.5) 45%, rgba(14, 165, 233, 0.12) 70%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 8% 58%, rgba(45, 109, 168, 0.5) 45%, rgba(45, 109, 168, 0.12) 70%, transparent 100%);
+  background-size: 420px 420px;
+  opacity: 0.92;
+  animation: starsDriftMedium 19s linear infinite;
+}
+
+.starfield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(4.5px 4.5px at 24% 20%, rgba(255, 255, 255, 0.98) 38%, rgba(56, 189, 248, 0.35) 68%, transparent 100%),
+    radial-gradient(4px 4px at 68% 36%, rgba(255, 255, 255, 0.95) 38%, rgba(99, 102, 241, 0.3) 68%, transparent 100%),
+    radial-gradient(4.5px 4.5px at 44% 68%, rgba(255, 255, 255, 0.96) 38%, rgba(56, 189, 248, 0.34) 68%, transparent 100%),
+    radial-gradient(3.8px 3.8px at 86% 24%, rgba(255, 255, 255, 0.94) 38%, rgba(245, 158, 11, 0.3) 68%, transparent 100%),
+    radial-gradient(4px 4px at 14% 84%, rgba(255, 255, 255, 0.94) 38%, rgba(56, 189, 248, 0.32) 68%, transparent 100%);
+  background-size: 540px 540px;
+  opacity: 0.95;
+  animation: starsDriftFast 14s linear infinite;
+}
+
+/* Main solar orbital ring with 4 clearly visible orbiting planets/stars */
+.orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 860px;
+  height: 860px;
+  transform: translate(-50%, -50%) rotate(0deg);
+  border: 1.5px dashed rgba(45, 109, 168, 0.28);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbitalSpin 24s linear infinite;
+}
+
+.orbital-ring::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c2e8ff, #2563eb);
+  box-shadow:
+    0 0 14px rgba(37, 99, 235, 0.55),
+    0 860px 0 -2px rgba(99, 102, 241, 0.72),
+    430px 430px 0 -3px rgba(245, 158, 11, 0.8),
+    -430px 430px 0 -3px rgba(14, 165, 233, 0.75);
+}
+
+.orbital-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 580px;
+  height: 580px;
+  transform: translate(-50%, -50%);
+  border: 1.5px dotted rgba(99, 102, 241, 0.24);
+  border-radius: 50%;
+}
+
+@media (max-width: 760px) {
+  .space-backdrop::before {
+    width: 520px;
+    height: 520px;
+  }
+
+  .orbital-ring {
+    width: 380px;
+    height: 380px;
+  }
+
+  .orbital-ring::before {
+    box-shadow:
+      0 0 12px rgba(37, 99, 235, 0.55),
+      0 380px 0 -2px rgba(99, 102, 241, 0.72),
+      190px 190px 0 -3px rgba(245, 158, 11, 0.8),
+      -190px 190px 0 -3px rgba(14, 165, 233, 0.75);
+  }
+
+  .orbital-ring::after {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@keyframes starsDriftSlow {
+  from { background-position: 0 0; }
+  to   { background-position: 460px 230px; }
+}
+
+@keyframes starsDriftMedium {
+  from { background-position: 0 0; }
+  to   { background-position: -420px 210px; }
+}
+
+@keyframes starsDriftFast {
+  from { background-position: 0 0; }
+  to   { background-position: 270px -270px; }
+}
+
+@keyframes starTwinkle {
+  0%   { opacity: 0.76; }
+  100% { opacity: 1; }
+}
+
+@keyframes orbitalSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbitalSpinReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes nebulaDriftB {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to   { transform: translate(-44%, -46%) scale(1.08); }
 }
 
 .page-container {
@@ -688,7 +892,7 @@ body {
 }
 
 .game-body {
-  background: #f2f7fb;
+  background: transparent;
   color: #28343d;
   overflow-x: hidden;
 }
@@ -719,6 +923,25 @@ body {
 .hud-icon-btn:hover {
   background: #e8f2f9;
   color: #376d9a;
+}
+
+.music-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.music-toggle-btn.is-playing {
+  border-color: #6ea8d6;
+  background: #e5f2fb;
+  color: #2b6ba3;
+  box-shadow: 0 0 0 3px rgba(52, 120, 182, 0.14);
 }
 
 .game-controls-dock {
@@ -1787,6 +2010,97 @@ a.user-badge:focus-visible {
   stroke: currentColor;
 }
 
+/* Subtle moving space scene behind the existing light-blue interface. */
+.space-backdrop {
+  display: block !important;
+  opacity: 0.8;
+}
+
+.space-backdrop::before {
+  top: 8%;
+  left: 84%;
+  width: 540px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(91, 157, 202, 0.16), transparent 68%);
+  filter: blur(72px);
+  opacity: 0.58;
+  animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.space-backdrop::after {
+  bottom: -12%;
+  left: 8%;
+  width: 460px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(116, 176, 210, 0.13), transparent 70%);
+  filter: blur(66px);
+  opacity: 0.55;
+  animation: nebulaFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.space-backdrop .starfield {
+  overflow: hidden;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(56, 123, 175, 0.58) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 32% 42%, rgba(80, 145, 191, 0.48) 100%, transparent),
+    radial-gradient(1px 1px at 58% 14%, rgba(56, 123, 175, 0.52) 100%, transparent),
+    radial-gradient(1.8px 1.8px at 78% 28%, rgba(80, 145, 191, 0.56) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 88% 68%, rgba(56, 123, 175, 0.45) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 78%, rgba(80, 145, 191, 0.48) 100%, transparent);
+  background-size: 500px 500px;
+  opacity: 0.6;
+  animation: none;
+}
+
+.space-backdrop .starfield::before,
+.space-backdrop .starfield::after {
+  position: absolute;
+  inset: -18%;
+  content: '';
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.space-backdrop .starfield::before {
+  background-image: radial-gradient(1.5px 1.5px, rgba(74, 139, 184, 0.58) 55%, transparent 62%);
+  background-size: 150px 150px;
+  opacity: 0.58;
+  animation: starsDriftNear 16s linear infinite;
+}
+
+.space-backdrop .starfield::after {
+  background-image: radial-gradient(1px 1px, rgba(111, 170, 207, 0.62) 55%, transparent 62%);
+  background-size: 92px 92px;
+  opacity: 0.48;
+  animation: starsDriftFar 25s linear infinite;
+}
+
+.space-backdrop .orbital-ring {
+  border-color: rgba(85, 148, 191, 0.1);
+  opacity: 0.45;
+  animation: orbitFloat 48s linear infinite;
+}
+
+@keyframes starsDriftNear {
+  from { transform: translate3d(-5%, -4%, 0); }
+  to { transform: translate3d(8%, 9%, 0); }
+}
+
+@keyframes starsDriftFar {
+  from { transform: translate3d(6%, -6%, 0); }
+  to { transform: translate3d(-7%, 8%, 0); }
+}
+
+@keyframes nebulaFloat {
+  from { transform: translate3d(-2%, -2%, 0) scale(0.96); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.05); }
+}
+
+@keyframes orbitFloat {
+  from { transform: translate(-50%, -50%) rotate(-16deg); }
+  to { transform: translate(-50%, -50%) rotate(344deg); }
+}
+
 .profile-identity {
   display: flex;
   align-items: center;
@@ -1922,17 +2236,7 @@ body.auth-page .page-container {
 }
 
 body.auth-page .page-container::before {
-  position: fixed;
-  inset: 0;
-  content: '';
-  pointer-events: none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 14% 24%, rgba(52, 120, 182, 0.28) 100%, transparent),
-    radial-gradient(2px 2px at 82% 22%, rgba(99, 102, 241, 0.24) 100%, transparent),
-    radial-gradient(1.5px 1.5px at 24% 78%, rgba(56, 189, 248, 0.3) 100%, transparent),
-    radial-gradient(1.5px 1.5px at 74% 72%, rgba(52, 120, 182, 0.25) 100%, transparent),
-    radial-gradient(1px 1px at 52% 12%, rgba(79, 70, 229, 0.22) 100%, transparent);
-  background-size: 460px 460px;
+  content: none;
 }
 
 .auth-card--game {
@@ -2087,4 +2391,96 @@ body.auth-page .page-container::before {
   .auth-card--game .auth-title {
     font-size: 1.5rem;
   }
+}
+
+/* Header Music Icon & Volume Popover */
+.music-control-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.music-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 120;
+  width: 210px;
+  padding: 12px;
+  border: 1px solid #cddfeb;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 12px 28px rgba(38, 52, 61, 0.14), 0 2px 6px rgba(38, 52, 61, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.music-popover[hidden] {
+  display: none !important;
+}
+
+.music-popover-row {
+  display: flex;
+  align-items: center;
+}
+
+.music-popover-toggle {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #cddfeb;
+  border-radius: 10px;
+  background: #f4f9fd;
+  color: #3f607a;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.music-popover-toggle:hover {
+  border-color: #a9c9df;
+  background: #e7f2fa;
+}
+
+.music-popover-toggle.is-playing {
+  border-color: #6ea8d6;
+  background: #e3f0fa;
+  color: #286599;
+}
+
+.music-popover-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-popover-volume {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #46647a;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.music-popover-volume-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.music-popover-volume-val {
+  color: #3478b6;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-popover-slider {
+  width: 100%;
+  accent-color: #3478b6;
+  cursor: pointer;
 }

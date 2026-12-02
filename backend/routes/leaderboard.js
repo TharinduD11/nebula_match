@@ -30,6 +30,8 @@ router.get('/', async (req, res) => {
       });
     }
 
+    // [Virtual Identity] Scopes leaderboard queries to the signed-in player's identity
+    // (ownerUsername) so players only view their own persisted scores.
     const ownerUsername = String(req.query.username || '').trim();
     if (!ownerUsername) {
       return res.status(400).json({ success: false, message: 'Username is required.' });

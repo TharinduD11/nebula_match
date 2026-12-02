@@ -1,5 +1,8 @@
+// [Event-Driven Programming] Main game lifecycle starts on DOMContentLoaded and reacts to
+// user click/keydown events, timer intervals, and bonus challenge callbacks.
 document.addEventListener('DOMContentLoaded', () => {
   // --- 0. Strict Auth Guard ---
+  // [Virtual Identity] Ensures only an authenticated player identity can enter the game arena.
   const userJson = localStorage.getItem('nebula_user');
   let authUser = null;
   try {

@@ -1,5 +1,14 @@
 
 
+/**
+ * [Software Architecture: High Cohesion & Low Coupling]
+ * Dedicated service layer isolating external Fish API communication and answer verification
+ * from the Express HTTP route handlers in routes/fish.js.
+ *
+ * [Interoperability]
+ * Integrates with the external third-party Marc Conrad Fish Game REST API over HTTP/JSON.
+ */
+
 const FISH_API_URL = 'https://marcconrad.com/uob/fish/api.php?out=json';
 
 async function getFishChallenge() {
